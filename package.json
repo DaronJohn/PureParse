@@ -3,10 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postinstall": "mkdir -p public/tesseract && cp node_modules/tesseract.js/dist/worker.min.js node_modules/tesseract.js-core/tesseract-core*-lstm.wasm.js public/tesseract/"
   },
   "dependencies": {
     "lucide-react": "^1.26.0",

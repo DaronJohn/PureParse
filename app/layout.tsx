@@ -1,21 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Atkinson_Hyperlegible_Mono,
+  Atkinson_Hyperlegible_Next,
+  Bricolage_Grotesque,
+} from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bricolageGrotesque = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const atkinsonSans = Atkinson_Hyperlegible_Next({
+  variable: "--font-atkinson-sans",
+  subsets: ["latin"],
+});
+
+const atkinsonMono = Atkinson_Hyperlegible_Mono({
+  variable: "--font-atkinson-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "PureParse — Instant Image to Text Extraction",
+  title: "PureParse: Private Image-to-Text in Your Browser",
   description:
-    "Extract text from any image instantly with PureParse. 100% private, runs entirely in your browser — no uploads, no servers, no data ever leaves your device.",
+    "Extract text from screenshots, photos, and scanned documents directly in your browser. Nothing is uploaded or stored on a server.",
   keywords: ["OCR", "image to text", "text extraction", "privacy", "browser"],
 };
 
@@ -27,9 +36,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bricolageGrotesque.variable} ${atkinsonSans.variable} ${atkinsonMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }
